@@ -1,0 +1,260 @@
+{
+  "info": {
+    "name": "Expense Tracker - Email Notifications & Payment Gateway APIs",
+    "description": "Complete Postman API test collection for Expense Tracker Email Notifications, Password Reset, and Razorpay Gateway with automated token propagation",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api", "type": "string" },
+    { "key": "authToken", "value": "", "type": "string" },
+    { "key": "resetToken", "value": "", "type": "string" },
+    { "key": "orderId", "value": "order_sb_test_123", "type": "string" },
+    { "key": "paymentId", "value": "pay_sb_test_456", "type": "string" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{authToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "1. Auth - Register (Triggers Welcome Email & Auto-saves Token)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var json = pm.response.json();",
+              "if (json.token) {",
+              "    pm.collectionVariables.set(\"authToken\", json.token);",
+              "    console.log(\"Saved authToken:\", json.token);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "auth": { "type": "noauth" },
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"user@example.com\",\n  \"password\": \"password123\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/auth/register", "host": ["{{baseUrl}}"], "path": ["auth", "register"] }
+      }
+    },
+    {
+      "name": "2. Auth - Login (Auto-saves Token)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var json = pm.response.json();",
+              "if (json.token) {",
+              "    pm.collectionVariables.set(\"authToken\", json.token);",
+              "    console.log(\"Saved authToken:\", json.token);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "auth": { "type": "noauth" },
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"password123\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"] }
+      }
+    },
+    {
+      "name": "3. Auth - Forgot Password (Triggers Reset Email)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var json = pm.response.json();",
+              "if (json.resetToken) {",
+              "    pm.collectionVariables.set(\"resetToken\", json.resetToken);",
+              "    console.log(\"Saved resetToken:\", json.resetToken);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "auth": { "type": "noauth" },
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"user@example.com\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/auth/forgot-password", "host": ["{{baseUrl}}"], "path": ["auth", "forgot-password"] }
+      }
+    },
+    {
+      "name": "4. Auth - Reset Password (Token Verification)",
+      "request": {
+        "auth": { "type": "noauth" },
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"token\": \"{{resetToken}}\",\n  \"password\": \"newPassword123\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/auth/reset-password", "host": ["{{baseUrl}}"], "path": ["auth", "reset-password"] }
+      }
+    },
+    {
+      "name": "5. Notifications - Get Preferences",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{authToken}}" }],
+        "url": { "raw": "{{baseUrl}}/notifications/preferences", "host": ["{{baseUrl}}"], "path": ["notifications", "preferences"] }
+      }
+    },
+    {
+      "name": "6. Notifications - Update Preferences",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{authToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"emailNotificationsEnabled\": true,\n  \"expenseAlerts\": true,\n  \"incomeAlerts\": true,\n  \"paymentAlerts\": true,\n  \"budgetAlerts\": true,\n  \"monthlyBudget\": 30000,\n  \"monthlyReports\": true,\n  \"monthlyDeliveryDay\": 1\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/notifications/preferences", "host": ["{{baseUrl}}"], "path": ["notifications", "preferences"] }
+      }
+    },
+    {
+      "name": "7. Notifications - Send Test Email",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{authToken}}" }],
+        "url": { "raw": "{{baseUrl}}/notifications/test", "host": ["{{baseUrl}}"], "path": ["notifications", "test"] }
+      }
+    },
+    {
+      "name": "8. Notifications - Get Delivery History",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{authToken}}" }],
+        "url": { "raw": "{{baseUrl}}/notifications/history?limit=20&page=1", "host": ["{{baseUrl}}"], "path": ["notifications", "history"], "query": [{ "key": "limit", "value": "20" }, { "key": "page", "value": "1" }] }
+      }
+    },
+    {
+      "name": "9. Notifications - Trigger Monthly Statement Report",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{authToken}}" }],
+        "url": { "raw": "{{baseUrl}}/notifications/send-monthly-report", "host": ["{{baseUrl}}"], "path": ["notifications", "send-monthly-report"] }
+      }
+    },
+    {
+      "name": "10. Notifications - Send Date-Range Expense Report",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{authToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"startDate\": \"2026-10-01\",\n  \"endDate\": \"2026-10-21\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/notifications/send-report", "host": ["{{baseUrl}}"], "path": ["notifications", "send-report"] }
+      }
+    },
+    {
+      "name": "11. Transactions - Create Expense (Triggers Expense Email & Budget Check)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{authToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"type\": \"Expense\",\n  \"category\": \"Groceries\",\n  \"amount\": 2500,\n  \"paymentMethod\": \"UPI\",\n  \"description\": \"Supermarket weekly purchase\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/transactions", "host": ["{{baseUrl}}"], "path": ["transactions"] }
+      }
+    },
+    {
+      "name": "12. Transactions - Create Income (Triggers Income Email)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{authToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"type\": \"Income\",\n  \"category\": \"Salary\",\n  \"amount\": 65000,\n  \"paymentMethod\": \"Bank Transfer\",\n  \"description\": \"Monthly corporate salary deposit\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/transactions", "host": ["{{baseUrl}}"], "path": ["transactions"] }
+      }
+    },
+    {
+      "name": "13. Payments - Create Order",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var json = pm.response.json();",
+              "if (json.orderId) {",
+              "    pm.collectionVariables.set(\"orderId\", json.orderId);",
+              "    console.log(\"Saved orderId:\", json.orderId);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{authToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"amount\": 1000,\n  \"paymentType\": \"wallet_topup\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/payments/create-order", "host": ["{{baseUrl}}"], "path": ["payments", "create-order"] }
+      }
+    },
+    {
+      "name": "14. Payments - Verify Payment (Triggers Payment Email with Idempotency)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{authToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"razorpay_order_id\": \"{{orderId}}\",\n  \"razorpay_payment_id\": \"pay_sb_test_456\",\n  \"razorpay_signature\": \"sandbox_verified_sig\",\n  \"amount\": 1000,\n  \"paymentType\": \"wallet_topup\",\n  \"paymentMethod\": \"UPI\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/payments/verify", "host": ["{{baseUrl}}"], "path": ["payments", "verify"] }
+      }
+    }
+  ]
+}

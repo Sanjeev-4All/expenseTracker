@@ -1,0 +1,463 @@
+.beneficiaries-page {
+  --beneficiary-accent: #6558e8;
+}
+
+.beneficiaries-page .finance-heading {
+  margin-bottom: 1.25rem;
+}
+
+.beneficiaries-page .finance-heading h2 {
+  font-size: clamp(1.65rem, 3vw, 2rem);
+  letter-spacing: -0.04em;
+}
+
+.beneficiaries-page .finance-security-banner {
+  padding: 0.9rem 1.1rem;
+  border-radius: 12px;
+  margin-bottom: 1.1rem;
+}
+
+.beneficiaries-page .finance-security-banner strong {
+  color: var(--text-main);
+}
+
+.beneficiaries-page .beneficiary-summary {
+  gap: 0.9rem;
+  margin-bottom: 1.4rem;
+}
+
+.beneficiaries-page .beneficiary-stat {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  min-height: 122px;
+  padding: 1.05rem;
+  border: 1px solid var(--border);
+  border-top: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.beneficiaries-page .beneficiary-stat:nth-child(n) {
+  border-top-color: var(--border);
+}
+
+.beneficiary-stat-icon {
+  display: grid;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  color: var(--beneficiary-accent);
+  background: color-mix(in srgb, var(--beneficiary-accent) 12%, var(--bg-card));
+  border-radius: 11px;
+}
+
+.beneficiary-stat-content {
+  min-width: 0;
+}
+
+.beneficiaries-page .beneficiary-stat-content span {
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.beneficiaries-page .beneficiary-stat-content strong {
+  margin: 0.35rem 0 0.18rem;
+  font-size: 1.2rem;
+}
+
+.beneficiaries-page .beneficiary-stat-content small {
+  font-size: 0.72rem;
+}
+
+.beneficiary-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem;
+  margin-bottom: 1.15rem;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg-card);
+  box-shadow: var(--shadow-sm);
+}
+
+.beneficiaries-page .search-field {
+  display: flex;
+  align-items: center;
+  flex: 1 1 260px;
+  max-width: 400px;
+  min-width: 180px;
+  gap: 0.65rem;
+  padding: 0 0.8rem;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-main);
+}
+
+.beneficiaries-page .search-field:focus-within {
+  border-color: var(--beneficiary-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--beneficiary-accent) 14%, transparent);
+}
+
+.beneficiaries-page .search-field input {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  color: var(--text-main);
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 0.84rem;
+}
+
+.beneficiaries-page .search-field input::placeholder {
+  color: var(--text-muted);
+}
+
+.beneficiaries-page .filter-pill-group {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.45rem;
+}
+
+.beneficiaries-page .filter-pill {
+  padding: 0.4rem 0.75rem;
+  color: var(--text-muted);
+  border-radius: 9px;
+  font-size: 0.77rem;
+  font-weight: 600;
+  transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.beneficiaries-page .filter-pill:hover {
+  color: var(--beneficiary-accent);
+  border-color: color-mix(in srgb, var(--beneficiary-accent) 40%, var(--border));
+}
+
+.beneficiaries-page .filter-pill.active {
+  color: white;
+  background: var(--beneficiary-accent);
+  border-color: var(--beneficiary-accent);
+}
+
+.beneficiary-section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 1.55rem 0 0.85rem;
+}
+
+.beneficiary-section-heading h3 {
+  font-size: 1.04rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.beneficiary-section-heading p {
+  margin-top: 0.2rem;
+  color: var(--text-muted);
+  font-size: 0.79rem;
+}
+
+.beneficiary-section-heading > span {
+  flex-shrink: 0;
+  padding: 0.3rem 0.65rem;
+  color: var(--text-muted);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 650;
+}
+
+.beneficiaries-page .beneficiary-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 1rem;
+}
+
+.beneficiaries-page .beneficiary-item {
+  min-width: 0;
+  padding: 1.1rem;
+  border-radius: 15px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.beneficiaries-page .beneficiary-item:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--beneficiary-accent) 35%, var(--border));
+  box-shadow: var(--shadow-md);
+}
+
+.beneficiary-main {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) auto;
+  grid-template-areas:
+    "avatar name actions"
+    "account account account"
+    "total last last";
+  align-items: center;
+  gap: 0.9rem 0.75rem;
+}
+
+.beneficiary-icon {
+  grid-area: avatar;
+  width: 46px;
+  height: 46px;
+  color: var(--beneficiary-accent);
+  background: color-mix(in srgb, var(--beneficiary-accent) 12%, var(--bg-card));
+  border: 1px solid color-mix(in srgb, var(--beneficiary-accent) 15%, var(--border));
+  border-radius: 14px;
+  font-size: 1.05rem;
+  font-weight: 750;
+}
+
+.beneficiary-name {
+  grid-area: name;
+  min-width: 0;
+}
+
+.beneficiary-name h3 {
+  overflow: hidden;
+  color: var(--text-main);
+  font-size: 0.93rem;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.beneficiary-name .real-name {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.beneficiary-name p {
+  overflow: hidden;
+  margin-top: 0.28rem;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.beneficiary-tag {
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--beneficiary-accent) 9%, var(--bg-card));
+  color: var(--beneficiary-accent);
+  font-size: 0.67rem;
+}
+
+.beneficiary-actions {
+  grid-area: actions;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.beneficiaries-page .pay-button {
+  min-height: 36px;
+  padding: 0.45rem 0.75rem;
+  border-radius: 9px;
+  font-size: 0.78rem;
+}
+
+.beneficiaries-page .beneficiary-actions .icon-button {
+  width: 34px;
+  height: 34px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+}
+
+.beneficiaries-page .beneficiary-actions .icon-button:hover {
+  color: var(--beneficiary-accent);
+  background: color-mix(in srgb, var(--beneficiary-accent) 8%, var(--bg-card));
+  border-color: color-mix(in srgb, var(--beneficiary-accent) 15%, var(--border));
+}
+
+.beneficiaries-page .beneficiary-actions .danger-icon:hover {
+  color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 8%, var(--bg-card));
+  border-color: color-mix(in srgb, var(--danger) 18%, var(--border));
+}
+
+.beneficiary-account {
+  grid-area: account;
+  min-width: 0;
+  padding: 0.7rem 0.8rem;
+  background: var(--bg-main);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.beneficiary-account strong {
+  overflow: hidden;
+  color: var(--text-main);
+  font-size: 0.82rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.beneficiary-total {
+  grid-area: total;
+  min-width: 0;
+}
+
+.beneficiary-last {
+  grid-area: last;
+  justify-self: end;
+  text-align: right;
+}
+
+.beneficiaries-page .beneficiary-total strong,
+.beneficiaries-page .beneficiary-last span {
+  color: var(--text-main);
+  font-size: 0.82rem;
+}
+
+.beneficiary-footer-bar {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+  padding-top: 0.7rem;
+}
+
+.beneficiaries-page .history-toggle {
+  padding: 0.2rem 0;
+  font-size: 0.74rem;
+}
+
+.beneficiaries-page .upi-chip,
+.beneficiaries-page .ifsc-chip {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.beneficiaries-page .finance-empty {
+  display: grid;
+  justify-items: center;
+  gap: 0.65rem;
+  padding: 3rem 1.25rem;
+  color: var(--text-muted);
+  background: var(--bg-card);
+  border: 1px dashed var(--border);
+  border-radius: 15px;
+  text-align: center;
+}
+
+.beneficiaries-page .finance-empty strong {
+  color: var(--text-main);
+  font-size: 0.95rem;
+}
+
+.beneficiaries-page .payment-history-drawer {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+}
+
+.beneficiaries-page .finance-table {
+  min-width: 620px;
+}
+
+@media (max-width: 1024px) {
+  .beneficiaries-page .finance-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .beneficiary-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .beneficiaries-page .search-field {
+    flex-basis: auto;
+    max-width: none;
+  }
+
+  .beneficiaries-page .filter-pill-group {
+    justify-content: flex-start;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 0.1rem;
+  }
+
+  .beneficiaries-page .filter-pill {
+    flex: 0 0 auto;
+  }
+
+  .beneficiaries-page .beneficiary-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .beneficiaries-page .finance-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .beneficiaries-page .finance-heading .btn {
+    width: 100%;
+  }
+
+  .beneficiaries-page .finance-summary-grid {
+    gap: 0.65rem;
+  }
+
+  .beneficiaries-page .beneficiary-stat {
+    min-height: 108px;
+    gap: 0.55rem;
+    padding: 0.8rem;
+  }
+
+  .beneficiary-stat-icon {
+    flex-basis: 32px;
+    width: 32px;
+    height: 32px;
+  }
+
+  .beneficiaries-page .beneficiary-stat-content strong {
+    font-size: 1.02rem;
+  }
+
+  .beneficiary-main {
+    grid-template-columns: 42px minmax(0, 1fr);
+    grid-template-areas:
+      "avatar name"
+      "account account"
+      "total last"
+      "actions actions";
+    gap: 0.8rem 0.65rem;
+  }
+
+  .beneficiary-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .beneficiary-actions {
+    justify-content: flex-end;
+  }
+
+  .beneficiary-section-heading {
+    align-items: flex-start;
+  }
+
+  .beneficiary-section-heading p {
+    max-width: 280px;
+  }
+}

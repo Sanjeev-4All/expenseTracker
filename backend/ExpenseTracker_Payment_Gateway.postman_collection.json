@@ -1,0 +1,126 @@
+{
+  "info": {
+    "name": "Expense Tracker Payment Gateway API",
+    "description": "Postman API collection for testing Razorpay Payment Gateway integration with Expense Tracker",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api", "type": "string" },
+    { "key": "authToken", "value": "YOUR_JWT_TOKEN", "type": "string" },
+    { "key": "orderId", "value": "", "type": "string" },
+    { "key": "paymentId", "value": "", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "1. Auth - Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"password123\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"] }
+      }
+    },
+    {
+      "name": "2. Wallet - Get Balance",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{authToken}}" }
+        ],
+        "url": { "raw": "{{baseUrl}}/wallet/balance", "host": ["{{baseUrl}}"], "path": ["wallet", "balance"] }
+      }
+    },
+    {
+      "name": "3. Payments - Create Order (Wallet Top-up)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{authToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"amount\": 1000,\n  \"paymentType\": \"wallet_topup\",\n  \"currency\": \"INR\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/payments/create-order", "host": ["{{baseUrl}}"], "path": ["payments", "create-order"] }
+      }
+    },
+    {
+      "name": "4. Payments - Verify Payment Signature",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{authToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"razorpay_order_id\": \"order_sb_12345678\",\n  \"razorpay_payment_id\": \"pay_sb_87654321\",\n  \"razorpay_signature\": \"sandbox_verified_sig\",\n  \"paymentMethod\": \"upi\",\n  \"amount\": 1000,\n  \"paymentType\": \"wallet_topup\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/payments/verify", "host": ["{{baseUrl}}"], "path": ["payments", "verify"] }
+      }
+    },
+    {
+      "name": "5. Payments - Get User History",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{authToken}}" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/payments/history?status=all&page=1&limit=20",
+          "host": ["{{baseUrl}}"],
+          "path": ["payments", "history"],
+          "query": [
+            { "key": "status", "value": "all" },
+            { "key": "page", "value": "1" },
+            { "key": "limit", "value": "20" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "6. Payments - Get Payment by ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{authToken}}" }
+        ],
+        "url": { "raw": "{{baseUrl}}/payments/{{paymentId}}", "host": ["{{baseUrl}}"], "path": ["payments", "{{paymentId}}"] }
+      }
+    },
+    {
+      "name": "7. Payments - Refund Payment",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{authToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"paymentId\": \"{{paymentId}}\",\n  \"reason\": \"Customer requested cancellation within 24 hours\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/payments/refund", "host": ["{{baseUrl}}"], "path": ["payments", "refund"] }
+      }
+    },
+    {
+      "name": "8. Payments - Webhook Simulation",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "x-razorpay-signature", "value": "mock_webhook_signature" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"entity\": \"event\",\n  \"account_id\": \"acc_mock\",\n  \"event\": \"payment.captured\",\n  \"payload\": {\n    \"payment\": {\n      \"entity\": {\n        \"id\": \"pay_test_webhook_123\",\n        \"amount\": 100000,\n        \"currency\": \"INR\",\n        \"status\": \"captured\",\n        \"order_id\": \"order_mock_webhook_123\",\n        \"method\": \"upi\"\n      }\n    }\n  }\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/payments/webhook", "host": ["{{baseUrl}}"], "path": ["payments", "webhook"] }
+      }
+    }
+  ]
+}
